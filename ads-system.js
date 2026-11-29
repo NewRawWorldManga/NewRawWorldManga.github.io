@@ -1,95 +1,98 @@
-/* NewRawWorldManga Ads System
- * Inserts safe ad placeholders between manga pages.
- * Third-party ad scripts are intentionally not executed until verified.
+/* NewRawWorldManga Ads / House Promotion System
+ * Third-party ad scripts are intentionally not executed.
+ * The configured external codes are unverified, so this file displays
+ * first-party site promotions instead of loading unknown third-party content.
  */
-(function(){
-'use strict';
-if(window.__newRawWorldAdsLoaded)return;
-window.__newRawWorldAdsLoaded=true;
-if(location.pathname.indexOf('/admin')===0)return;
+(function () {
+  'use strict';
+  if (window.__newRawWorldAdsLoaded) return;
+  window.__newRawWorldAdsLoaded = true;
+  if (location.pathname.indexOf('/admin') === 0) return;
 
-const CONFIG_URL=new URL('/data/ads-config.json',location.origin).href;
+  const CONFIG_URL = new URL('/data/ads-config.json', location.origin).href;
+  const MAX_PROMOS = 4;
+  const PROMO_EVERY_PAGES = 5;
 
-function findReader(){
-  return document.querySelector('#reader.reader,.reader')||document.querySelector('main');
-}
-function install(cfg){
-  const sections=Array.isArray(cfg.sections)
-    ?cfg.sections.filter(s=>s&&s.enabled===true&&String(s.code||'').trim())
-    :[];
-  if(!sections.length){
-    console.warn('[Ads] No enabled ad sections found in configuration.');
-    return;
+  function findReader() {
+    return document.querySelector('#reader.reader, .reader') || document.querySelector('main');
   }
 
-  let reader=findReader();
-  if(!reader){
-    const waitForReader=new MutationObserver(()=>{
-      reader=findReader();
-      if(reader){
-        waitForReader.disconnect();
-        attach(reader,sections);
-      }
-    });
-    waitForReader.observe(document.documentElement,{childList:true,subtree:true});
-    return;
+  function makePromo(index) {
+    const slot = document.createElement('aside');
+    slot.className = 'manga-ad-slot manga-house-promo';
+    slot.setAttribute('aria-label', 'Site promotion');
+    slot.style.cssText = 'box-sizing:border-box;width:min(calc(100% - 24px),728px);min-height:84px;margin:20px auto;padding:16px;border:1px solid #29384d;border-radius:10px;background:linear-gradient(135deg,#101a2a,#15121b);color:#e8edf7;text-align:center;font:14px/1.55 system-ui,sans-serif;clear:both';
+    const title = document.createElement('strong');
+    title.textContent = 'Explore More Manga';
+    title.style.cssText = 'display:block;font-size:15px;margin-bottom:5px';
+    const note = document.createElement('span');
+    note.textContent = 'Discover more chapters and latest manga releases on NewRawWorldManga.';
+    note.style.cssText = 'display:block;color:#aebbd0;font-size:12px;margin-bottom:9px';
+    const link = document.createElement('a');
+    link.href = '/';
+    link.textContent = 'Browse Manga';
+    link.rel = 'noopener';
+    link.style.cssText = 'display:inline-block;color:#9cc8ff;font-weight:700;text-decoration:none';
+    slot.dataset.promo = String(index + 1);
+    slot.append(title, note, link);
+    return slot;
   }
-  attach(reader,sections);
-}
 
-function attach(reader,sections){
-  let nextSection=0;
-  let pageCount=0;
-  const processed=new WeakSet();
-
-  function addSlots(img){
-    if(!(img instanceof HTMLImageElement)||!img.classList.contains('page')||processed.has(img))return;
-    processed.add(img);
-    const currentIndex=pageCount++;
-    const count=(currentIndex%3===2)?2:1;
-    if(!img.parentNode)return;
-
-    let anchor=img;
-    for(let n=0;n<count&&nextSection<sections.length;n++){
-      const section=sections[nextSection];
-      const slot=document.createElement('aside');
-      slot.className='manga-ad-slot manga-ad-placeholder';
-      slot.dataset.adSection=section.id||String(nextSection+1);
-      slot.setAttribute('aria-label','Advertisement placeholder');
-      slot.style.cssText='box-sizing:border-box;width:min(calc(100% - 24px),728px);min-height:90px;margin:18px auto;padding:22px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;clear:both;border:1px dashed #465064;border-radius:8px;background:#10141d;color:#aeb8c8;text-align:center;font:12px/1.5 Arial,sans-serif';
-      const label=document.createElement('strong');
-      label.textContent='Advertisement';
-      label.style.cssText='font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c4ccda';
-      const note=document.createElement('span');
-      note.textContent='Ad space — provider code awaiting verification';
-      note.style.cssText='font-size:11px;color:#8792a5';
-      slot.append(label,note);
-      anchor.parentNode.insertBefore(slot,anchor.nextSibling);
-      anchor=slot;
-      nextSection++;
+  function install(cfg) {
+    const configured = Array.isArray(cfg.sections) ? cfg.sections : [];
+    const enabled = configured.filter(section => section && section.enabled === true);
+    if (!enabled.length) {
+      console.info('[Ads] No enabled placements; no house promotions inserted.');
+      return;
     }
+
+    const attachWhenReady = () => {
+      const reader = findReader();
+      if (!reader) return false;
+      attach(reader);
+      return true;
+    };
+
+    if (attachWhenReady()) return;
+    const wait = new MutationObserver(() => {
+      if (attachWhenReady()) wait.disconnect();
+    });
+    wait.observe(document.documentElement, { childList: true, subtree: true });
   }
 
-  function scan(node){
-    if(!node||node.nodeType!==1)return;
-    if(node.matches&&node.matches('img.page'))addSlots(node);
-    if(node.querySelectorAll)node.querySelectorAll('img.page').forEach(addSlots);
+  function attach(reader) {
+    let pagesSeen = 0;
+    let promosAdded = 0;
+    const processed = new WeakSet();
+
+    function processImage(img) {
+      if (!(img instanceof HTMLImageElement) || !img.classList.contains('page') || processed.has(img)) return;
+      processed.add(img);
+      pagesSeen += 1;
+      if (pagesSeen % PROMO_EVERY_PAGES !== 0 || promosAdded >= MAX_PROMOS || !img.parentNode) return;
+      img.parentNode.insertBefore(makePromo(promosAdded), img.nextSibling);
+      promosAdded += 1;
+    }
+
+    function scan(node) {
+      if (!node || node.nodeType !== 1) return;
+      if (node.matches && node.matches('img.page')) processImage(node);
+      if (node.querySelectorAll) node.querySelectorAll('img.page').forEach(processImage);
+    }
+
+    const observer = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(scan));
+    });
+    observer.observe(reader, { childList: true, subtree: true });
+    reader.querySelectorAll('img.page').forEach(processImage);
+    console.info('[Ads] Safe first-party house-promotion mode active. Third-party scripts were not executed.');
   }
 
-  // Watch first, then scan, so images added during startup cannot be missed.
-  const observer=new MutationObserver(records=>{
-    records.forEach(record=>record.addedNodes.forEach(scan));
-  });
-  observer.observe(reader,{childList:true,subtree:true});
-  reader.querySelectorAll('img.page').forEach(addSlots);
-
-  console.info('[Ads] Placeholder renderer active:',sections.length,'configured slots.');
-  if(cfgScriptsNotVerified())console.info('[Ads] External provider scripts remain disabled pending verification.');
-}
-function cfgScriptsNotVerified(){return true;}
-
-fetch(CONFIG_URL,{cache:'no-store'})
-  .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
-  .then(install)
-  .catch(error=>console.warn('[Ads] Could not load '+CONFIG_URL,error));
+  fetch(CONFIG_URL, { cache: 'no-store' })
+    .then(response => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(install)
+    .catch(error => console.warn('[Ads] Could not load ' + CONFIG_URL, error));
 })();
