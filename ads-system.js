@@ -7,6 +7,7 @@
   if (window.__NRM_ADS_SYSTEM_V2__) return;
   window.__NRM_ADS_SYSTEM_V2__ = true;
   const CONFIG='/data/ads-config.json';
+  const hideOldPlaceholders=()=>{if(document.getElementById('nrm-hide-empty-ad-slots'))return;const s=document.createElement('style');s.id='nrm-hide-empty-ad-slots';s.textContent='.ad-slot{display:none!important}';document.head.appendChild(s)};
   let cfg=null, queued=false;
   const validUrl=(v)=>{try{const u=new URL(String(v||''),location.href);return u.protocol==='https:'||u.protocol==='http:'}catch(_){return false}};
   const root=()=>document.querySelector('#reader,.reader,.pages,main')||document.body;
@@ -23,6 +24,7 @@
   };
   function apply(){
     if(!cfg||cfg.enabled===false)return;
+    hideOldPlaceholders();
     const r=root();if(!r)return;
     const rows=list(),imgs=Array.from(r.querySelectorAll('img.page,.page img,img.chapter-page'));
     rows.forEach((a,i)=>{
@@ -36,7 +38,7 @@
         const repeat=Math.max(1,Math.min(20,Number(a.repeat)||1));
         const targets=[];
         for(let n=after;n<=imgs.length&&targets.length<repeat;n+=Math.max(1,Number(a.every)||after))targets.push(imgs[n-1]);
-        if(targets.length){targets.forEach((img,j)=>{const el=j===0?box:make(a);el.dataset.nrmAdId=id+'-'+j;if(img?.parentNode)img.parentNode.insertBefore(el,img.nextSibling)})}
+        if(targets.length){targets.forEach((img,j)=>{const el=j===0?box:make(a);el.dataset.nrmAdId=j===0?id:(id+'-'+j);if(img?.parentNode)img.parentNode.insertBefore(el,img.nextSibling)})}
       }
     });
   }
