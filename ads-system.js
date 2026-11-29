@@ -1,7 +1,7 @@
 /* NewRawWorldManga ads: honor every enabled section and its saved placement. */
 (function () {
   'use strict';
-  if (window.__newRawWorldAdsLoaded || /^\\/admin(?:\\/|$)/.test(location.pathname)) return;
+  if (window.__newRawWorldAdsLoaded || /^\/admin(?:\/|$)/.test(location.pathname)) return;
   window.__newRawWorldAdsLoaded = true;
 
   let config;
