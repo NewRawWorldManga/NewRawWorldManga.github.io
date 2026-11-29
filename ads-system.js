@@ -9,6 +9,7 @@
 
   if (window.__newRawWorldSocialBarLoaded || /^\/admin(?:\/|$)/.test(location.pathname)) return;
   window.__newRawWorldSocialBarLoaded = true;
+  console.info('[Social Bar] Loader started:', location.pathname);
 
   function extractScript(code) {
     var template = document.createElement('template');
@@ -39,6 +40,10 @@
           script.setAttribute(attribute.name, attribute.value);
         });
         script.text = oldScript.textContent || '';
+        if (script.src) {
+          script.addEventListener('load', function () { console.info('[Social Bar] Provider script loaded.'); }, { once: true });
+          script.addEventListener('error', function () { console.error('[Social Bar] Provider script failed to load:', script.src); }, { once: true });
+        }
         document.body.appendChild(script);
       });
     }
@@ -88,7 +93,9 @@
         index = 0;
       }
 
-      appendProviderCode(unique[index % unique.length].code);
+      var selected = unique[index % unique.length];
+      console.info('[Social Bar] Loading one enabled provider code:', index + 1, 'of', unique.length);
+      appendProviderCode(selected.code);
     })
     .catch(function (error) {
       console.warn('[Social Bar] Configuration could not be loaded.', error);
