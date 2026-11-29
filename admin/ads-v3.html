@@ -1,61 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ads Manager — NewRawWorldManga</title>
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><title>Ads System — NewRawWorldManga</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080b12;color:#eef3ff;font:15px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:24px}
-.panel,.section{background:#111827;border:1px solid #26354b;border-radius:14px;padding:18px;margin:16px 0}
-h1{margin:8px 0}p,.muted{color:#aab8cc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-size:13px;color:#bdcbe0;margin:10px 0}input,select{display:block;width:100%;padding:11px;margin-top:5px;border-radius:8px;border:1px solid #35445d;background:#080d17;color:#fff}
-input[type=checkbox]{display:inline;width:auto}button{padding:11px 16px;border:0;border-radius:8px;background:#3b82f6;color:white;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}
-button.remove{background:#8b3344}.status{white-space:pre-wrap;color:#9bd7b2;min-height:22px}.section-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.preview{max-width:100%;max-height:100px;object-fit:contain;display:block;margin-top:8px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:14px}}
-</style></head><body><main>
-<a href="/admin/" style="color:#9fc5ff">← Admin Dashboard</a>
-<h1>Ads Manager</h1><p class="muted">Independent ad sections with separate placement, frequency and activation settings. This system accepts banner images and destination links only; external scripts are not executed.</p>
-<div class="panel">
-<label><input id="enabled" type="checkbox"> Enable all ad placements</label>
-<div class="section-head"><h2>Ad Sections</h2><button id="add">+ Add Section</button></div>
-<div id="sections"></div>
-<button id="save">Save all Ads to GitHub</button><button id="reload" style="background:#475569">Reload</button>
-<div id="status" class="status"></div>
-</div>
-<div class="panel"><b>Placement guide</b><p class="muted">Start = above chapter content. Between Images = after every selected Nth image. End = after the final chapter image. All = all three placements. Sections can be switched on or off independently.</p></div>
-</main>
+*{box-sizing:border-box}body{margin:0;background:#08090d;color:#eef3ff;font:15px system-ui,sans-serif}.w{max-width:1100px;margin:auto;padding:22px}
+a{color:#9fc5ff}.box,.ad{background:#111827;border:1px solid #2b3b52;border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;color:#bdcbe0;font-size:13px;margin:9px 0}
+input,select{display:block;width:100%;padding:10px;margin-top:5px;border-radius:7px;border:1px solid #35445d;background:#080d17;color:white}
+input[type=checkbox]{display:inline;width:auto}button{padding:10px 15px;border:0;border-radius:7px;background:#397de0;color:white;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}
+button.remove{background:#8b3344}.muted{color:#aab8cc}.msg{white-space:pre-wrap;overflow-wrap:anywhere;min-height:22px;color:#9bd7b2}
+.ad h3{margin:0 0 8px}.ad img{max-width:100%;max-height:90px;object-fit:contain;background:#070b12}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<nav><a href="/admin/">← Admin Dashboard</a> · <a href="/">View Site</a></nav>
+<h1>Ads System</h1>
+<p class="muted">Independent ad slots inspired by the MangaRawAtlas layout: Start, Between Images and End. Add approved banner image creatives and destination links to each slot. Raw third-party scripts are not executed.</p>
+<div class="box">
+<label><input id="global" type="checkbox"> Enable all ad placements</label>
+<label>Default interval for between-image placements<input id="interval" type="number" min="1" max="100" value="5"></label>
+<button id="add">+ Add ad slot</button> <button id="save">Save all ads to GitHub</button> <button id="reload" style="background:#475569">Reload</button>
+<p id="msg" class="msg"></p>
+</div><div id="slots"></div>
 <script>
 'use strict';
-const OWNER='NewRawWorldManga',REPO='NewRawWorldManga.github.io',BRANCH='main',PATH='data/ads-config.json',TOKEN_KEY='newworldmangaraw_github_token';
-let token=sessionStorage.getItem(TOKEN_KEY)||'',config={version:2,enabled:true,sections:[],legacyProviderCodes:[]},sha='';
-const $=id=>document.getElementById(id);
-function status(t){$('status').textContent=t}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function api(method,body){const url='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+PATH;const r=await fetch(url+(method==='GET'?'?ref='+BRANCH:''),{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.message||('GitHub HTTP '+r.status));return d}
-function render(){
- $('enabled').checked=config.enabled===true;
- $('sections').innerHTML=(config.sections||[]).map((s,i)=>'<div class="section" data-index="'+i+'"><div class="section-head"><b>Section '+(i+1)+'</b><button type="button" class="remove">Remove</button></div><div class="grid">'+
- '<label>Section name<input class="name" value="'+esc(s.name)+'"></label>'+
- '<label>Placement<select class="placement">'+['start','between','end','all'].map(v=>'<option value="'+v+'" '+(s.placement===v?'selected':'')+'>'+({start:'Start',between:'Between Images',end:'End',all:'All'}[v])+'</option>').join('')+'</select></label>'+
- '<label>Banner image URL<input class="image" type="url" value="'+esc(s.imageUrl)+'" placeholder="https://example.com/banner.jpg"></label>'+
- '<label>Destination URL<input class="click" type="url" value="'+esc(s.clickUrl)+'" placeholder="https://example.com/"></label>'+
- '<label>Insert every N images<input class="repeat" type="number" min="1" max="100" value="'+esc(s.repeat||5)+'"></label>'+
- '<label>Maximum image height (px)<input class="height" type="number" min="60" max="600" value="'+esc(s.maxHeight||280)+'"></label>'+
- '<label>Image alt text<input class="alt" value="'+esc(s.alt||'Advertisement')+'"></label></div>'+
- '<label><input class="active" type="checkbox" '+(s.enabled?'checked':'')+'> Enable this section</label></div>').join('');
- document.querySelectorAll('.remove').forEach(b=>b.onclick=()=>{b.closest('.section').remove()});
+const OWNER='NewRawWorldManga',REPO='NewRawWorldManga.github.io',BRANCH='main',PATH='data/ads-config.json',KEY='newworldmangaraw_github_token';
+let token=sessionStorage.getItem(KEY)||'',sha='',cfg={version:2,enabled:true,insertEvery:5,sections:[],ads:[],legacyProviderCodes:[]};
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(s){$('msg').textContent=s}
+async function api(method,body){const u='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+PATH, r=await fetch(u+(method==='GET'?'?ref='+BRANCH:''),{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.message||('GitHub HTTP '+r.status));return d}
+function render(){ $('global').checked=cfg.enabled!==false;$('interval').value=cfg.insertEvery||5;
+$('slots').innerHTML=(cfg.sections||[]).map((a,i)=>'<section class="ad" data-i="'+i+'"><h3>'+esc(a.name||a.id||('Ad Slot '+(i+1)))+'</h3><div class="grid">'+
+'<label>Slot name<input class="name" value="'+esc(a.name)+'"></label>'+
+'<label>Placement<select class="placement"><option value="start" '+(a.placement==='start'?'selected':'')+'>Start</option><option value="between" '+(a.placement==='between'?'selected':'')+'>Between chapter images</option><option value="end" '+(a.placement==='end'?'selected':'')+'>End</option></select></label>'+
+'<label>Banner image URL<input class="image" type="url" value="'+esc(a.imageUrl)+'" placeholder="https://example.com/banner.jpg"></label>'+
+'<label>Destination URL<input class="click" type="url" value="'+esc(a.clickUrl)+'" placeholder="https://example.com/"></label>'+
+'<label>After image number<input class="after" type="number" min="1" max="100" value="'+esc(a.afterImage||a.between||5)+'"></label>'+
+'<label>Repeat count<input class="repeat" type="number" min="1" max="20" value="'+esc(a.repeat||1)+'"></label>'+
+'<label>Image alt text<input class="alt" value="'+esc(a.alt||'Advertisement')+'"></label>'+
+'<label>Maximum image height (px)<input class="height" type="number" min="60" max="600" value="'+esc(a.maxHeight||280)+'"></label></div>'+
+'<label><input class="enabled" type="checkbox" '+(a.enabled?'checked':'')+'> Enabled</label> <button class="remove" type="button">Remove slot</button>'+
+(a.imageUrl?'<p><img src="'+esc(a.imageUrl)+'" alt="Banner preview"></p>':'')+'</section>').join('');
+document.querySelectorAll('.remove').forEach(b=>b.onclick=()=>{b.closest('.ad').remove()});
 }
-function collect(){
- config.enabled=$('enabled').checked;
- config.sections=[...document.querySelectorAll('.section')].map((e,i)=>({id:'section-'+(i+1),name:e.querySelector('.name').value.trim()||'Ad Section '+(i+1),placement:e.querySelector('.placement').value,imageUrl:e.querySelector('.image').value.trim(),clickUrl:e.querySelector('.click').value.trim(),repeat:Math.max(1,Math.min(100,Number(e.querySelector('.repeat').value)||5)),maxHeight:Math.max(60,Math.min(600,Number(e.querySelector('.height').value)||280)),alt:e.querySelector('.alt').value.trim()||'Advertisement',enabled:e.querySelector('.active').checked}));
+function collect(){cfg.version=2;cfg.enabled=$('global').checked;cfg.insertEvery=Math.max(1,Math.min(100,Number($('interval').value)||5));
+cfg.sections=[...document.querySelectorAll('.ad')].map((e,i)=>({id:cfg.sections[Number(e.dataset.i)]?.id||'custom-'+Date.now()+'-'+i,name:e.querySelector('.name').value.trim()||'Ad Slot '+(i+1),placement:e.querySelector('.placement').value,imageUrl:e.querySelector('.image').value.trim(),clickUrl:e.querySelector('.click').value.trim(),afterImage:Number(e.querySelector('.after').value)||5,repeat:Number(e.querySelector('.repeat').value)||1,alt:e.querySelector('.alt').value.trim()||'Advertisement',maxHeight:Number(e.querySelector('.height').value)||280,enabled:e.querySelector('.enabled').checked}));
 }
-async function load(){
- try{
-  if(!token){token=prompt('Enter GitHub token with Contents read/write access for this repository:')||'';if(!token){status('GitHub token is required.');return}sessionStorage.setItem(TOKEN_KEY,token)}
-  const x=await api('GET');sha=x.sha;const raw=decodeURIComponent(escape(atob(x.content.replace(/\\s/g,''))));const old=JSON.parse(raw);
-  config={version:2,enabled:old.enabled!==false,sections:Array.isArray(old.sections)?old.sections:(old.ads||[]).map((a,i)=>({...a,id:a.id||'section-'+(i+1),repeat:old.insertEvery||5})),legacyProviderCodes:Array.isArray(old.legacyProviderCodes)?old.legacyProviderCodes:[]};
-  render();status('Loaded '+config.sections.length+' sections. Legacy third-party script records remain disabled and are not executed.');
- }catch(e){status('Load failed: '+e.message)}
-}
-$('add').onclick=()=>{collect();config.sections.push({name:'New Ad Section',placement:'between',imageUrl:'',clickUrl:'',repeat:5,maxHeight:280,alt:'Advertisement',enabled:false});render()};
-$('save').onclick=async()=>{try{collect();const content=btoa(unescape(encodeURIComponent(JSON.stringify(config,null,2)+'\n')));const x=await api('PUT',{message:'Upgrade to section-based ads manager',content,sha,branch:BRANCH});sha=x.content.sha;status('Saved successfully to GitHub.');}catch(e){status('Save failed: '+e.message)}};
+async function load(){try{if(!token){token=prompt('Enter a GitHub token with Contents read/write access for this repository:')||'';if(!token)return;sessionStorage.setItem(KEY,token)}
+const x=await api('GET');sha=x.sha;cfg=JSON.parse(decodeURIComponent(escape(atob(x.content.replace(/\\s/g,'')))));if(!Array.isArray(cfg.sections))cfg.sections=[];if(!Array.isArray(cfg.legacyProviderCodes))cfg.legacyProviderCodes=[];render();msg('Loaded '+cfg.sections.length+' independent ad slots. Legacy script records remain inactive.');}
+catch(e){msg('Load failed: '+e.message)}}
+$('add').onclick=()=>{collect();cfg.sections.push({id:'custom-'+Date.now(),name:'New ad slot',enabled:false,placement:'between',afterImage:5,repeat:1,imageUrl:'',clickUrl:'',alt:'Advertisement',maxHeight:280});render()};
+$('save').onclick=async()=>{try{collect();const content=btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2)+'\\n')));const x=await api('PUT',{message:'Merge source-style independent ads manager',content,sha,branch:BRANCH});sha=x.content.sha;msg('Saved successfully to GitHub. '+cfg.sections.length+' slots configured.');}catch(e){msg('Save failed: '+e.message)}};
 $('reload').onclick=load;load();
-</script></body></html>
+</script></div></body></html>
