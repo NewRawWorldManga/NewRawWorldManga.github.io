@@ -8,7 +8,7 @@ a{color:#9fc5ff}.box,.ad{background:#111827;border:1px solid #2b3b52;border-radi
 input,select{display:block;width:100%;padding:10px;margin-top:5px;border-radius:7px;border:1px solid #35445d;background:#080d17;color:white}
 input[type=checkbox]{display:inline;width:auto}button{padding:10px 15px;border:0;border-radius:7px;background:#397de0;color:white;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}
 button.remove{background:#8b3344}.muted{color:#aab8cc}.msg{white-space:pre-wrap;overflow-wrap:anywhere;min-height:22px;color:#9bd7b2}
-.ad h3{margin:0 0 8px}.ad img{max-width:100%;max-height:90px;object-fit:contain;background:#070b12}
+.ad h3{margin:0 0 8px}.ad img{max-width:100%;max-height:90px;object-fit:contain;background:#070b12}.code-library{background:#101722;border:1px solid #34445e;border-radius:10px;padding:13px;margin:12px 0}.code-library textarea{width:100%;min-height:62px;resize:vertical;background:#080d17;color:#b9cbe5;border:1px solid #35445d;border-radius:7px;padding:9px;font:12px/1.5 ui-monospace,monospace}.code-library small{color:#aab8cc}
 @media(max-width:650px){.grid{grid-template-columns:1fr}}
 </style></head><body><div class="w">
 <nav><a href="/admin/">← Admin Dashboard</a> · <a href="/">View Site</a></nav>
@@ -19,7 +19,7 @@ button.remove{background:#8b3344}.muted{color:#aab8cc}.msg{white-space:pre-wrap;
 <label>Default interval for between-image placements<input id="interval" type="number" min="1" max="100" value="5"></label>
 <button id="add">+ Add ad slot</button> <button id="save">Save all ads to GitHub</button> <button id="reload" style="background:#475569">Reload</button>
 <p id="msg" class="msg"></p>
-</div><div id="slots"></div>
+</div><div id="slots"></div><section class="box"><h2>Adsterra Social Bar — 39-code library</h2><p class="muted">All 39 original provider snippets are stored below for reference and administration. They remain inactive and are not executed by the public website. Public ad placements continue to use approved image + destination URL creatives only.</p><p id="library-status" class="msg"></p><div id="code-library"></div></section>
 <script>
 'use strict';
 const OWNER='NewRawWorldManga',REPO='NewRawWorldManga.github.io',BRANCH='main',PATH='data/ads-config.json',KEY='newworldmangaraw_github_token';
@@ -28,6 +28,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,
 function msg(s){$('msg').textContent=s}
 async function api(method,body){const u='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+PATH, r=await fetch(u+(method==='GET'?'?ref='+BRANCH:''),{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.message||('GitHub HTTP '+r.status));return d}
 function render(){ $('global').checked=cfg.enabled!==false;$('interval').value=cfg.insertEvery||5;
+renderCodeLibrary();
 $('slots').innerHTML=(cfg.sections||[]).map((a,i)=>'<section class="ad" data-i="'+i+'"><h3>'+esc(a.name||a.id||('Ad Slot '+(i+1)))+'</h3><div class="grid">'+
 '<label>Slot name<input class="name" value="'+esc(a.name)+'"></label>'+
 '<label>Placement<select class="placement"><option value="start" '+(a.placement==='start'?'selected':'')+'>Start</option><option value="between" '+(a.placement==='between'?'selected':'')+'>Between chapter images</option><option value="end" '+(a.placement==='end'?'selected':'')+'>End</option></select></label>'+
@@ -40,6 +41,11 @@ $('slots').innerHTML=(cfg.sections||[]).map((a,i)=>'<section class="ad" data-i="
 '<label><input class="enabled" type="checkbox" '+(a.enabled?'checked':'')+'> Enabled</label> <button class="remove" type="button">Remove slot</button>'+
 (a.imageUrl?'<p><img src="'+esc(a.imageUrl)+'" alt="Banner preview"></p>':'')+'</section>').join('');
 document.querySelectorAll('.remove').forEach(b=>b.onclick=()=>{b.closest('.ad').remove()});
+}
+function renderCodeLibrary(){
+ const codes=Array.isArray(cfg.legacyProviderCodes)?cfg.legacyProviderCodes:[];
+ $('library-status').textContent=codes.length+' / 39 original provider code records loaded · Execution: OFF';
+ $('code-library').innerHTML=codes.map((x,i)=>'<div class="code-library"><strong>'+esc(x.name||('Provider Code '+(i+1)))+'</strong><p class="muted">Placement: '+esc(x.placement||'—')+' · Repeat: '+esc(x.repeat||1)+' · Reference ID: '+esc(x.id||'—')+'</p><textarea readonly aria-label="Inactive provider code">'+esc(x.code||'')+'</textarea><small>Stored reference only — not loaded on public pages.</small></div>').join('');
 }
 function collect(){cfg.version=2;cfg.enabled=$('global').checked;cfg.insertEvery=Math.max(1,Math.min(100,Number($('interval').value)||5));
 cfg.sections=[...document.querySelectorAll('.ad')].map((e,i)=>({id:cfg.sections[Number(e.dataset.i)]?.id||'custom-'+Date.now()+'-'+i,name:e.querySelector('.name').value.trim()||'Ad Slot '+(i+1),placement:e.querySelector('.placement').value,imageUrl:e.querySelector('.image').value.trim(),clickUrl:e.querySelector('.click').value.trim(),afterImage:Number(e.querySelector('.after').value)||5,repeat:Number(e.querySelector('.repeat').value)||1,alt:e.querySelector('.alt').value.trim()||'Advertisement',maxHeight:Number(e.querySelector('.height').value)||280,enabled:e.querySelector('.enabled').checked}));
