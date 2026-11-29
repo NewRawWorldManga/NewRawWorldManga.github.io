@@ -787,5 +787,12 @@
       "id": "ad-13-end"
     }
   ],
-  "note": "Legacy provider script snippets are retained as inert backup only. They are never executed."
+  "note": "All 39 legacy Adsterra provider snippets are retained in the admin code library as inactive references. Public runtime executes only configured image + destination URL creatives.",
+  "providerCodeLibrary": {
+    "provider": "Adsterra Social Bar",
+    "codeCount": 39,
+    "stored": true,
+    "executionEnabled": false,
+    "executionNote": "Provider snippets are retained as an inactive reference library. The public ads runtime does not execute third-party scripts."
+  }
 }
