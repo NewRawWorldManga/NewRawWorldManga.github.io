@@ -1,6 +1,6 @@
 /* NewRawWorldManga Ads System
- * Safe placement preview: never executes unverified third-party ad code.
- * Replace with a verified provider integration before serving live creatives.
+ * Safe ad-slot renderer. Third-party scripts are intentionally not executed
+ * until the provider code has been independently verified.
  */
 (async function(){
 'use strict';
@@ -25,10 +25,8 @@ if(!sections.length)return;
 
 const reader=document.querySelector('#reader.reader,.reader')||document.querySelector('main');
 if(!reader)return;
-const images=Array.from(reader.querySelectorAll('img.page'));
-if(!images.length)return;
 
-function makeSafePlaceholder(section,index){
+function makePlaceholder(section,index){
   const slot=document.createElement('aside');
   slot.className='manga-ad-slot manga-ad-placeholder';
   slot.dataset.adSection=section.id||String(index+1);
@@ -51,22 +49,45 @@ function makeSafePlaceholder(section,index){
   return slot;
 }
 
-const placements=[];
-images.forEach((image,index)=>{
-  placements.push({image});
-  if((index+1)%3===0)placements.push({image});
-});
+let rendered=false;
+function renderSlots(){
+  if(rendered)return;
+  const images=Array.from(reader.querySelectorAll('img.page'));
+  if(!images.length)return;
+  rendered=true;
 
-const count=Math.min(sections.length,placements.length);
-for(let index=0;index<count;index++){
-  const image=placements[index].image;
-  if(!image.parentNode)continue;
-  image.parentNode.insertBefore(makeSafePlaceholder(sections[index],index),image.nextSibling);
+  let sectionIndex=0;
+  images.forEach((image,imageIndex)=>{
+    if(!image.parentNode)return;
+    const slotsAfterImage= imageIndex%3===2 ? 2 : 1;
+    let anchor=image;
+    for(let n=0;n<slotsAfterImage&&sectionIndex<sections.length;n++){
+      const slot=makePlaceholder(sections[sectionIndex],sectionIndex);
+      anchor.parentNode.insertBefore(slot,anchor.nextSibling);
+      anchor=slot;
+      sectionIndex++;
+    }
+  });
+
+  if(sections.length>sectionIndex){
+    console.info('[Ads] '+(sections.length-sectionIndex)+' enabled sessions have no image placement on this chapter.');
+  }
+  if(cfg.scriptsVerified!==true){
+    console.info('[Ads] Safe placeholders displayed; unverified third-party scripts were not executed.');
+  }
 }
-if(sections.length>placements.length){
-  console.info('[Ads] '+(sections.length-placements.length)+' enabled sessions have no image placement on this chapter.');
-}
-if(cfg.scriptsVerified!==true){
-  console.info('[Ads] Displaying safe placeholders only. Third-party ad scripts are not executed.');
+
+renderSlots();
+if(!rendered){
+  const observer=new MutationObserver(()=>{
+    renderSlots();
+    if(rendered)observer.disconnect();
+  });
+  observer.observe(reader,{childList:true,subtree:true});
+  // Retry once the browser has completed the current rendering task.
+  requestAnimationFrame(()=>{
+    renderSlots();
+    if(rendered)observer.disconnect();
+  });
 }
 })();
