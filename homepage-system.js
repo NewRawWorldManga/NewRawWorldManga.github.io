@@ -1,9 +1,9 @@
-/* MangaAtlas Homepage System — isolated homepage release feed. */
+/* NewRawWorldManga homepage release feed. */
 (async()=>{
   const app=document.getElementById('app');
   if(!app||window.__mangaAtlasHomepageLoaded)return;
   window.__mangaAtlasHomepageLoaded=true;
-  const GH='https://raw.githubusercontent.com/MangaAtlas/MangaAtlas.github.io/main/';
+  const GH='https://raw.githubusercontent.com/NewRawWorldManga/NewRawWorldManga.github.io/main/';
   const esc=v=>String(v??'').replace(/[&<>\"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#039;'}[m]));
   const norm=v=>String(v??'').toLowerCase().replace(/[-_](ja|raw)$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   const unwrap=d=>{let v=d;for(let i=0;i<6;i++){if(v&&typeof v.content==='string'){try{v=JSON.parse(v.content);continue}catch(e){break}}break}return v&&typeof v==='object'?v:{}};
@@ -14,7 +14,7 @@
   };
   const time=c=>{for(const k of ['updated_at','updatedAt','last_updated','lastUpdated','published_at','publishedAt','created_at','createdAt','posted_at','postedAt','date','timestamp']){const n=Date.parse(c?.[k]);if(Number.isFinite(n))return n}return 0};
   const title=c=>c?.mangaTitle||c?.manga||c?.series||c?.mangaId||c?.title||'Manga';
-  const chapterId=c=>norm(c?.mangaId||c?.manga_id||c?.seriesId||c?.series_id||title(c)||c?.slug||'');
+  const chapterId=c=>{const key=norm(c?.mangaId||c?.manga_id||c?.seriesId||c?.series_id||title(c)||c?.slug||'');return key==='otona-taisen'?'adult-war':key};
   const mangaId=m=>norm(m?.id||m?.slug||m?.mangaId||m?.manga_id||m?.title||'');
   const href=c=>'/chapter.html?slug='+encodeURIComponent(c?.slug||'');
   try{

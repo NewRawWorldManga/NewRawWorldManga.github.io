@@ -1,11 +1,11 @@
-/* MangaAtlas SEO System — isolated metadata/canonical/structured-data layer. */
+/* NewRawWorldManga SEO metadata and structured-data layer. */
 (async()=>{
   if(location.pathname.startsWith('/admin')) return;
   if(document.documentElement.dataset.mangaAtlasSeo==='ready') return;
   document.documentElement.dataset.mangaAtlasSeo='ready';
 
   const esc=v=>String(v??'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]));
-  const base='https://mangaatlas.github.io';
+  const base='https://newrawworldmanga.github.io';
   const upsert=(selector,attrs)=>{
     let el=document.head.querySelector(selector);
     if(!el){el=document.createElement('meta');document.head.appendChild(el)}
@@ -44,8 +44,8 @@
       const title=String(c.title||c.name||'Manga Chapter Raw').trim();
       const series=String(c.mangaTitle||c.manga||c.series||c.mangaId||'Manga').trim();
       const number=c.number!=null?String(c.number):'';
-      const seoTitle=(title+' | MangaAtlas').slice(0,70);
-      const desc=(number?series+' chapter '+number+' raw release. ':'')+'Read '+title+' on MangaAtlas.';
+      const seoTitle=(title+' | NewRawWorldManga').slice(0,70);
+      const desc=(number?series+' chapter '+number+' raw release. ':'')+'Read '+title+' on NewRawWorldManga.';
       const url=base+'/chapter.html?slug='+encodeURIComponent(slug);
       document.title=seoTitle;
       upsert('meta[name="description"]',{name:'description',content:desc.slice(0,155)});
@@ -63,7 +63,7 @@
         description:desc.slice(0,200),
         url:url,
         mainEntityOfPage:{'@type':'WebPage','@id':url},
-        isPartOf:{'@type':'WebSite',name:'MangaAtlas',url:base+'/'},
+        isPartOf:{'@type':'WebSite',name:'NewRawWorldManga',url:base+'/'},
         about:{'@type':'Thing',name:series},
         keywords:[series,'manga raw','manga chapter','chapter '+number].filter(Boolean).join(', ')
       });
@@ -71,16 +71,16 @@
     }
 
     if(path==='/'){
-      document.title='MangaAtlas — Latest Manga Chapters & Raw Releases';
-      upsert('meta[name="description"]',{name:'description',content:'MangaAtlas — discover the latest manga chapters, raw releases and new chapter updates.'});
+      document.title='NewRawWorldManga — Latest Manga Chapters & Raw Releases';
+      upsert('meta[name="description"]',{name:'description',content:'NewRawWorldManga — discover the latest manga chapters, raw releases and new chapter updates.'});
       canonical(base+'/');
-      jsonLd({'@context':'https://schema.org','@type':'WebSite',name:'MangaAtlas',url:base+'/',description:'Latest manga chapters and raw releases on MangaAtlas.'});
+      jsonLd({'@context':'https://schema.org','@type':'WebSite',name:'NewRawWorldManga',url:base+'/',description:'Latest manga chapters and raw releases on NewRawWorldManga.'});
       return;
     }
 
     if(path==='/latest-chapters.html'){
       canonical(base+'/latest-chapters.html');
-      jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Latest Manga Chapters & Raw Releases | MangaAtlas',url:base+'/latest-chapters.html',isPartOf:{'@type':'WebSite',name:'MangaAtlas',url:base+'/'}});
+      jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:'Latest Manga Chapters & Raw Releases | NewRawWorldManga',url:base+'/latest-chapters.html',isPartOf:{'@type':'WebSite',name:'NewRawWorldManga',url:base+'/'}});
     }
-  }catch(e){console.warn('MangaAtlas SEO System unavailable',e)}
+  }catch(e){console.warn('NewRawWorldManga SEO System unavailable',e)}
 })();
