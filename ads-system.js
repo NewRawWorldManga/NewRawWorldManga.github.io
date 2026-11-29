@@ -1,12 +1,20 @@
 /* NewRawWorldManga — Adsterra Social Bar loader.
- * Social Bar is a page-level format, not an inline banner placement.
- * Adsterra recommends one Social Bar code per page; its manager controls frequency.
+ * Social Bar is a page-level floating format, not an inline placement.
+ * Keep all 39 Admin section records, but execute only ONE unique Social Bar
+ * code per page. Rotate between enabled unique codes on later page loads.
+ * Ad display frequency is controlled by the ad provider.
  */
 (function () {
   'use strict';
 
   if (window.__newRawWorldSocialBarLoaded || /^\/admin(?:\/|$)/.test(location.pathname)) return;
   window.__newRawWorldSocialBarLoaded = true;
+
+  function extractScript(code) {
+    var template = document.createElement('template');
+    template.innerHTML = code;
+    return Array.from(template.content.querySelectorAll('script'));
+  }
 
   function appendProviderCode(code) {
     var template = document.createElement('template');
@@ -24,7 +32,7 @@
         return;
       }
 
-      // Only the first enabled Social Bar code is executed once on this page.
+      // Execute this selected code once. Never duplicate the same provider script.
       scripts.forEach(function (oldScript) {
         var script = document.createElement('script');
         Array.from(oldScript.attributes).forEach(function (attribute) {
@@ -46,14 +54,41 @@
     .then(function (config) {
       if (!config || config.providerScriptsEnabled !== true || !Array.isArray(config.sections)) return;
 
-      // Social Bar must not be repeated in start/middle/end slots.
-      // Pick the first enabled non-empty code; change its order/enabled flag in Admin to switch units.
-      var selected = config.sections.find(function (section) {
-        return section && section.enabled === true &&
-          typeof section.code === 'string' && section.code.trim();
+      // Deduplicate the 39 placement records into their distinct provider scripts.
+      var unique = [];
+      var seen = new Set();
+
+      config.sections.forEach(function (section) {
+        if (!section || section.enabled !== true || typeof section.code !== 'string') return;
+        var code = section.code.trim();
+        if (!code) return;
+
+        var scripts = extractScript(code);
+        var source = scripts.map(function (script) {
+          return script.getAttribute('src') || script.textContent || '';
+        }).join('|');
+        var key = source || code;
+
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push({ code: code, placement: section.placement || 'start' });
+        }
       });
 
-      if (selected) appendProviderCode(selected.code);
+      if (!unique.length) return;
+
+      // Rotate one unique Social Bar code per page load, without changing Admin sections.
+      var storageKey = 'newRawWorldSocialBarRotation';
+      var index = 0;
+      try {
+        index = Number(localStorage.getItem(storageKey) || 0);
+        if (!Number.isFinite(index) || index < 0) index = 0;
+        localStorage.setItem(storageKey, String((index + 1) % unique.length));
+      } catch (error) {
+        index = 0;
+      }
+
+      appendProviderCode(unique[index % unique.length].code);
     })
     .catch(function (error) {
       console.warn('[Social Bar] Configuration could not be loaded.', error);
