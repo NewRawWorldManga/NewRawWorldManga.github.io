@@ -48,16 +48,41 @@
     return slot;
   }
 
+  // Execute provider snippets in insertion order. Repeated zone snippets are
+  // kept as separate executions; serial loading avoids racing identical zone
+  // scripts against one another during the initial page render.
+  var providerScriptQueue = Promise.resolve();
+
   function activateScripts(scope) {
     Array.from(scope.querySelectorAll('script')).forEach(function (oldScript) {
-      var script = document.createElement('script');
-      Array.from(oldScript.attributes).forEach(function (a) { script.setAttribute(a.name, a.value); });
-      script.text = oldScript.textContent || '';
-      if (script.src) {
-        script.async = true;
-        script.onerror = function () { console.warn('[Ads] Provider script failed:', script.src); };
-      }
-      oldScript.replaceWith(script);
+      providerScriptQueue = providerScriptQueue.then(function () {
+        return new Promise(function (resolve) {
+          var script = document.createElement('script');
+          var finished = false;
+          var timer = null;
+          function finish() {
+            if (finished) return;
+            finished = true;
+            if (timer) clearTimeout(timer);
+            resolve();
+          }
+          Array.from(oldScript.attributes).forEach(function (a) { script.setAttribute(a.name, a.value); });
+          script.text = oldScript.textContent || '';
+          if (script.src) {
+            // Do not set async=true: preserve the queue order for repeated codes.
+            script.async = false;
+            script.onload = finish;
+            script.onerror = function () {
+              console.warn('[Ads] Provider script failed:', script.src);
+              finish();
+            };
+            // A failed or stalled provider must not block the remaining placements.
+            timer = setTimeout(finish, 12000);
+          }
+          oldScript.replaceWith(script);
+          if (!script.src) finish();
+        });
+      });
     });
   }
 
