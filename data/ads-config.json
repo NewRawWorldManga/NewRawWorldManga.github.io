@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "repeatCount": 3,
   "placementRules": {
     "oneSessionAtStart": true,
@@ -8,7 +8,7 @@
     "middlePlacement": "evenly-distributed"
   },
   "scriptsVerified": false,
-  "activationNote": "Third-party scripts are enabled by the site owner. Individual section enabled flags control placements.",
+  "activationNote": "Provider execution remains disabled until scripts are verified. Ads engine v4 accepts only same-origin script URLs; third-party scripts are rejected. Existing provider code is preserved in the admin configuration.",
   "sections": [
     {
       "name": "Code 01 — Start",
