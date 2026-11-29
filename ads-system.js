@@ -1,6 +1,4 @@
-/* NewRawWorldManga third-party ad delivery system.
- * Provider execution is OFF by default. Enable only after verifying the provider and its ad inventory.
- */
+/* NewRawWorldManga third-party ad delivery system. */
 (async function () {
   'use strict';
   if (window.__newRawWorldAdsLoaded || location.pathname.indexOf('/admin') === 0) return;
@@ -16,7 +14,7 @@
     return;
   }
   if (config.providerScriptsEnabled !== true) {
-    console.info('[Ads] Third-party provider delivery is OFF (master switch).');
+    console.info('[Ads] Provider delivery is OFF (master switch).');
     return;
   }
   const sections = Array.isArray(config.sections)
@@ -27,8 +25,8 @@
     return;
   }
   const reader = () => document.querySelector('#reader.reader, #reader, .reader, .pages, main, article') || document.body;
-  const existing = id => document.querySelector('[data-newraw-ad="' + CSS.escape(String(id)) + '"]');
-  function createSlot(section) {
+  const existing = id => document.querySelector('[data-newraw-ad="' + String(id).replace(/"/g, '\\"') + '"]');
+  function makeSlot(section) {
     const slot = document.createElement('aside');
     slot.className = 'newraw-ad-slot';
     slot.dataset.newrawAd = String(section.id || '');
@@ -44,8 +42,7 @@
     const template = document.createElement('template');
     template.innerHTML = section.code;
     content.append(template.content.cloneNode(true));
-    activateScripts(content);
-    return slot;
+    return { slot, content };
   }
   function activateScripts(root) {
     const scripts = Array.from(root.querySelectorAll('script'));
@@ -71,24 +68,33 @@
   function place(section) {
     const id = section.id || '';
     if (!id || existing(id)) return;
+    const { slot, content } = makeSlot(section);
     const root = reader();
     const placement = String(section.placement || 'auto').toLowerCase();
-    const slot = createSlot(section);
+    let inserted = false;
     if (placement === 'between' || placement === 'auto') {
-      const images = Array.from(document.querySelectorAll('.reader img.page, #reader img.page, .pages img.page'));
+      const images = Array.from(document.querySelectorAll('#reader img, .reader img, .pages img, main img')).filter(img => img.getClientRects().length);
       const after = Math.max(1, parseInt(section.between || section.afterImage || 5, 10) || 5);
       if (images.length >= after && images[after - 1].parentNode) {
         images[after - 1].insertAdjacentElement('afterend', slot);
+        inserted = true;
+      } else if (placement === 'between') {
         return;
       }
-      if (placement === 'between') return;
     }
-    if (placement === 'end') root.insertAdjacentElement('afterend', slot);
-    else root.insertAdjacentElement('beforebegin', slot);
+    if (!inserted) {
+      if (placement === 'end') {
+        if (root === document.body) root.appendChild(slot);
+        else root.insertAdjacentElement('afterend', slot);
+      } else {
+        if (root === document.body) root.insertBefore(slot, root.firstChild);
+        else root.insertAdjacentElement('beforebegin', slot);
+      }
+    }
+    // Execute provider code only after its slot is attached to the live document.
+    activateScripts(content);
   }
-  function install() {
-    sections.forEach(place);
-  }
+  function install() { sections.forEach(place); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
   else install();
   const observer = new MutationObserver(install);
