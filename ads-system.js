@@ -1,6 +1,6 @@
 /* NewRawWorldManga Ads System
- * Renders safe ad placeholders in chapter readers.
- * Unverified third-party scripts are never executed.
+ * Inserts safe ad placeholders between manga pages.
+ * Third-party ad scripts are intentionally not executed until verified.
  */
 (function(){
 'use strict';
@@ -8,27 +8,49 @@ if(window.__newRawWorldAdsLoaded)return;
 window.__newRawWorldAdsLoaded=true;
 if(location.pathname.indexOf('/admin')===0)return;
 
-const CONFIG_URL='/data/ads-config.json?v='+Date.now();
-function start(cfg){
+const CONFIG_URL=new URL('/data/ads-config.json',location.origin).href;
+
+function findReader(){
+  return document.querySelector('#reader.reader,.reader')||document.querySelector('main');
+}
+function install(cfg){
   const sections=Array.isArray(cfg.sections)
     ?cfg.sections.filter(s=>s&&s.enabled===true&&String(s.code||'').trim())
     :[];
-  if(!sections.length)return;
+  if(!sections.length){
+    console.warn('[Ads] No enabled ad sections found in configuration.');
+    return;
+  }
 
-  const reader=document.querySelector('#reader.reader,.reader')||document.querySelector('main');
-  if(!reader)return;
+  let reader=findReader();
+  if(!reader){
+    const waitForReader=new MutationObserver(()=>{
+      reader=findReader();
+      if(reader){
+        waitForReader.disconnect();
+        attach(reader,sections);
+      }
+    });
+    waitForReader.observe(document.documentElement,{childList:true,subtree:true});
+    return;
+  }
+  attach(reader,sections);
+}
 
+function attach(reader,sections){
   let nextSection=0;
-  function addSlots(image){
-    if(!(image instanceof HTMLImageElement)||!image.classList.contains('page'))return;
-    if(image.dataset.newRawAdsProcessed==='1')return;
-    image.dataset.newRawAdsProcessed='1';
-    if(!image.parentNode)return;
+  let pageCount=0;
+  const processed=new WeakSet();
 
-    const imageIndex=reader.querySelectorAll('img.page[data-new-raw-ads-processed="1"]').length-1;
-    const slots=imageIndex%3===2?2:1;
-    let anchor=image;
-    for(let n=0;n<slots&&nextSection<sections.length;n++){
+  function addSlots(img){
+    if(!(img instanceof HTMLImageElement)||!img.classList.contains('page')||processed.has(img))return;
+    processed.add(img);
+    const currentIndex=pageCount++;
+    const count=(currentIndex%3===2)?2:1;
+    if(!img.parentNode)return;
+
+    let anchor=img;
+    for(let n=0;n<count&&nextSection<sections.length;n++){
       const section=sections[nextSection];
       const slot=document.createElement('aside');
       slot.className='manga-ad-slot manga-ad-placeholder';
@@ -49,25 +71,25 @@ function start(cfg){
   }
 
   function scan(node){
-    if(node.nodeType!==1)return;
+    if(!node||node.nodeType!==1)return;
     if(node.matches&&node.matches('img.page'))addSlots(node);
     if(node.querySelectorAll)node.querySelectorAll('img.page').forEach(addSlots);
   }
 
-  reader.querySelectorAll('img.page').forEach(addSlots);
+  // Watch first, then scan, so images added during startup cannot be missed.
   const observer=new MutationObserver(records=>{
-    for(const record of records){
-      record.addedNodes.forEach(scan);
-    }
+    records.forEach(record=>record.addedNodes.forEach(scan));
   });
   observer.observe(reader,{childList:true,subtree:true});
+  reader.querySelectorAll('img.page').forEach(addSlots);
 
-  if(cfg.scriptsVerified!==true){
-    console.info('[Ads] Safe placeholders enabled; unverified external ad scripts were not executed.');
-  }
+  console.info('[Ads] Placeholder renderer active:',sections.length,'configured slots.');
+  if(cfgScriptsNotVerified())console.info('[Ads] External provider scripts remain disabled pending verification.');
 }
+function cfgScriptsNotVerified(){return true;}
+
 fetch(CONFIG_URL,{cache:'no-store'})
   .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
-  .then(start)
-  .catch(error=>console.warn('[Ads] Configuration could not be loaded.',error));
+  .then(install)
+  .catch(error=>console.warn('[Ads] Could not load '+CONFIG_URL,error));
 })();
