@@ -7,7 +7,7 @@
     "overflow": "start-and-end"
   },
   "scriptsVerified": false,
-  "activationNote": "Provider scripts are stored but will execute only after providerScriptsEnabled is explicitly set to true and individual sections are enabled.",
+  "activationNote": "Third-party scripts are enabled by the site owner. Individual section enabled flags control placements.",
   "sections": [
     {
       "id": "ad-1-repeat-1",
@@ -1180,5 +1180,5 @@
       "between": "5"
     }
   ],
-  "providerScriptsEnabled": false
+  "providerScriptsEnabled": true
 }
