@@ -1,108 +1,101 @@
-/* NewRawWorldManga first-party promotion system.
- * Unverified third-party provider scripts are deliberately not executed.
+/* NewRawWorldManga third-party ad delivery system.
+ * Provider execution is OFF by default. Enable only after verifying the provider and its ad inventory.
  */
-(function () {
+(async function () {
   'use strict';
-  if (window.__newRawWorldAdsLoaded) return;
+  if (window.__newRawWorldAdsLoaded || location.pathname.indexOf('/admin') === 0) return;
   window.__newRawWorldAdsLoaded = true;
-  if (location.pathname.indexOf('/admin') === 0) return;
   const CONFIG_URL = new URL('/data/ads-config.json', location.origin).href;
-  const INLINE_EVERY_PAGES = 5;
-  const MAX_INLINE_PROMOS = 3;
-
-  function makePromo(position) {
+  let config;
+  try {
+    const response = await fetch(CONFIG_URL, { cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    config = await response.json();
+  } catch (error) {
+    console.warn('[Ads] Configuration could not be loaded.', error);
+    return;
+  }
+  if (config.providerScriptsEnabled !== true) {
+    console.info('[Ads] Third-party provider delivery is OFF (master switch).');
+    return;
+  }
+  const sections = Array.isArray(config.sections)
+    ? config.sections.filter(s => s && s.enabled === true && typeof s.code === 'string' && s.code.trim())
+    : [];
+  if (!sections.length) {
+    console.info('[Ads] No enabled ad sections.');
+    return;
+  }
+  const reader = () => document.querySelector('#reader.reader, #reader, .reader, .pages, main, article') || document.body;
+  const existing = id => document.querySelector('[data-newraw-ad="' + CSS.escape(String(id)) + '"]');
+  function createSlot(section) {
     const slot = document.createElement('aside');
-    slot.className = 'manga-ad-slot manga-house-promo';
-    slot.dataset.newrawPromo = position;
-    slot.setAttribute('aria-label', 'NewRawWorldManga site promotion');
-    slot.style.cssText = 'box-sizing:border-box;width:min(calc(100% - 24px),728px);min-height:82px;margin:18px auto;padding:15px 18px;border:1px solid #29384d;border-radius:11px;background:linear-gradient(135deg,#101a2a,#15121b);color:#e8edf7;text-align:center;font:14px/1.55 system-ui,sans-serif;clear:both';
-    const title = document.createElement('strong');
-    title.textContent = 'Explore More Manga';
-    title.style.cssText = 'display:block;font-size:15px;margin-bottom:4px';
-    const note = document.createElement('span');
-    note.textContent = 'Discover more chapters and latest releases on NewRawWorldManga.';
-    note.style.cssText = 'display:block;color:#aebbd0;font-size:12px;margin-bottom:8px';
-    const link = document.createElement('a');
-    link.href = '/';
-    link.textContent = 'Browse Manga';
-    link.rel = 'noopener';
-    link.style.cssText = 'display:inline-block;color:#9cc8ff;font-weight:700;text-decoration:none';
-    slot.append(title, note, link);
+    slot.className = 'newraw-ad-slot';
+    slot.dataset.newrawAd = String(section.id || '');
+    slot.setAttribute('aria-label', 'Advertisement');
+    slot.style.cssText = 'box-sizing:border-box;width:100%;min-height:90px;margin:18px auto;padding:10px 0;display:flex;justify-content:center;align-items:center;clear:both;overflow:visible;position:relative;z-index:1;';
+    const label = document.createElement('span');
+    label.textContent = 'Advertisement';
+    label.style.cssText = 'position:absolute;top:0;left:4px;font:10px/1.2 Arial,sans-serif;color:#999;';
+    const content = document.createElement('div');
+    content.className = 'newraw-ad-content';
+    content.style.cssText = 'width:100%;min-height:90px;display:flex;justify-content:center;align-items:center;overflow:visible;';
+    slot.append(label, content);
+    const template = document.createElement('template');
+    template.innerHTML = section.code;
+    content.append(template.content.cloneNode(true));
+    activateScripts(content);
     return slot;
   }
-
-  function findReader() {
-    return document.querySelector('#reader.reader, #reader, .reader');
+  function activateScripts(root) {
+    const scripts = Array.from(root.querySelectorAll('script'));
+    function next(index) {
+      if (index >= scripts.length) return;
+      const old = scripts[index];
+      if (!old.parentNode) return next(index + 1);
+      const script = document.createElement('script');
+      Array.from(old.attributes).forEach(a => script.setAttribute(a.name, a.value));
+      script.text = old.textContent || '';
+      if (script.src) {
+        script.async = true;
+        script.onload = () => next(index + 1);
+        script.onerror = () => { console.warn('[Ads] Provider script failed:', script.src); next(index + 1); };
+        old.parentNode.replaceChild(script, old);
+      } else {
+        old.parentNode.replaceChild(script, old);
+        next(index + 1);
+      }
+    }
+    next(0);
   }
-
-  function addChapterPromotions(reader) {
-    let pageCount = 0;
-    let inlineCount = 0;
-    const processed = new WeakSet();
-
-    function ensureTopPromo() {
-      if (document.querySelector('[data-newraw-promo="chapter-top"]')) return;
-      const intro = reader.querySelector('.chapter-copy') || document.querySelector('main > .copy');
-      if (intro) intro.insertAdjacentElement('afterend', makePromo('chapter-top'));
-      else if (reader.querySelector('img.page')) reader.insertBefore(makePromo('chapter-top'), reader.firstChild);
+  function place(section) {
+    const id = section.id || '';
+    if (!id || existing(id)) return;
+    const root = reader();
+    const placement = String(section.placement || 'auto').toLowerCase();
+    const slot = createSlot(section);
+    if (placement === 'between' || placement === 'auto') {
+      const images = Array.from(document.querySelectorAll('.reader img.page, #reader img.page, .pages img.page'));
+      const after = Math.max(1, parseInt(section.between || section.afterImage || 5, 10) || 5);
+      if (images.length >= after && images[after - 1].parentNode) {
+        images[after - 1].insertAdjacentElement('afterend', slot);
+        return;
+      }
+      if (placement === 'between') return;
     }
-
-    function processImage(img) {
-      if (!(img instanceof HTMLImageElement) || !img.classList.contains('page') || processed.has(img)) return;
-      processed.add(img);
-      pageCount += 1;
-      if (pageCount % INLINE_EVERY_PAGES !== 0 || inlineCount >= MAX_INLINE_PROMOS || !img.parentNode) return;
-      img.insertAdjacentElement('afterend', makePromo('chapter-inline-' + (inlineCount + 1)));
-      inlineCount += 1;
-    }
-
-    function scan(node) {
-      if (!node || node.nodeType !== 1) return;
-      if (node.matches && node.matches('img.page')) processImage(node);
-      if (node.querySelectorAll) node.querySelectorAll('img.page').forEach(processImage);
-      ensureTopPromo();
-    }
-
-    const observer = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(scan)));
-    observer.observe(reader, { childList: true, subtree: true });
-    reader.querySelectorAll('img.page').forEach(processImage);
-    ensureTopPromo();
+    if (placement === 'end') root.insertAdjacentElement('afterend', slot);
+    else root.insertAdjacentElement('beforebegin', slot);
   }
-
-  function addGeneralPromotion() {
-    if (document.querySelector('[data-newraw-promo="site"]')) return;
-    const promo = makePromo('site');
-    const hero = document.querySelector('.hero');
-    const main = document.querySelector('main');
-    if (hero) hero.insertAdjacentElement('afterend', promo);
-    else if (main) main.insertAdjacentElement('afterbegin', promo);
-    else if (document.body) document.body.insertBefore(promo, document.body.firstChild);
+  function install() {
+    sections.forEach(place);
   }
-
-  function install(config) {
-    const sections = Array.isArray(config && config.sections) ? config.sections : [];
-    if (!sections.some(section => section && section.enabled === true)) {
-      console.info('[Ads] No enabled first-party promotion placements.');
-      return;
-    }
-    const chapterPage = location.pathname === '/chapter.html' || location.pathname.indexOf('/chapters/') === 0;
-    if (!chapterPage) {
-      addGeneralPromotion();
-      return;
-    }
-    const attach = () => {
-      const reader = findReader();
-      if (!reader) return false;
-      addChapterPromotions(reader);
-      return true;
-    };
-    if (attach()) return;
-    const wait = new MutationObserver(() => { if (attach()) wait.disconnect(); });
-    wait.observe(document.documentElement, { childList: true, subtree: true });
-  }
-
-  fetch(CONFIG_URL, { cache: 'no-store' })
-    .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
-    .then(install)
-    .catch(error => console.warn('[Ads] Could not load ' + CONFIG_URL, error));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
+  else install();
+  const observer = new MutationObserver(install);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  let attempts = 0;
+  const retry = setInterval(() => {
+    install();
+    if (++attempts >= 40) clearInterval(retry);
+  }, 500);
 })();
