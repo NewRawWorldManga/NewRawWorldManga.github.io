@@ -36,5 +36,6 @@ jobs:
             git commit -m "Generate indexable static chapter pages"
             # Rebase generated output if another commit reached main while this job ran.
             git pull --rebase origin main
+            git pull --rebase origin main
             git push
           fi
