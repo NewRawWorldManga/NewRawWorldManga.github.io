@@ -34,9 +34,10 @@
     a.appendChild(img); box.appendChild(a); return box;
   }
   function insertGroup(markerName, list, beforeNode) {
-    if (!list.length || root.querySelector('[data-'+markerName+']')) return;
+    const attr = 'data-' + markerName.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+    if (!list.length || root.querySelector('[' + attr + ']')) return;
     const group = document.createElement('div');
-    group.dataset[markerName] = '1'; group.className = 'nrm-ad-group';
+    group.setAttribute(attr, '1'); group.className = 'nrm-ad-group';
     list.forEach(s => group.appendChild(makeBanner(s)));
     if (beforeNode) root.insertBefore(group, beforeNode); else root.appendChild(group);
   }
