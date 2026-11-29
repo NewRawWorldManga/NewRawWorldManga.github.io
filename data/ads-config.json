@@ -1,1183 +1,404 @@
 {
   "version": 3,
-  "repeatCount": 9,
+  "repeatCount": 3,
   "placementRules": {
-    "oneSessionAfterEveryImage": true,
-    "twoSessionsAfterEveryThirdImage": true,
-    "overflow": "start-and-end"
+    "oneSessionAtStart": true,
+    "oneSessionDistributedBetweenImages": true,
+    "oneSessionAtEnd": true,
+    "middlePlacement": "evenly-distributed"
   },
   "scriptsVerified": false,
   "activationNote": "Third-party scripts are enabled by the site owner. Individual section enabled flags control placements.",
   "sections": [
     {
-      "id": "ad-1-repeat-1",
-      "name": "Code 01 — Repeat 1/9",
+      "name": "Code 01 — Start",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 1,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-1-start",
+      "placement": "start",
+      "repeat": 1
     },
     {
-      "id": "ad-1-repeat-2",
-      "name": "Code 01 — Repeat 2/9",
+      "name": "Code 02 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
+      "codeIndex": 2,
+      "between": "auto",
+      "id": "ad-2-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 03 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
+      "codeIndex": 3,
+      "between": "auto",
+      "id": "ad-3-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 04 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
+      "codeIndex": 4,
+      "between": "auto",
+      "id": "ad-4-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 05 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
+      "codeIndex": 5,
+      "between": "auto",
+      "id": "ad-5-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 06 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
+      "codeIndex": 6,
+      "between": "auto",
+      "id": "ad-6-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 07 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
+      "codeIndex": 7,
+      "between": "auto",
+      "id": "ad-7-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 08 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
+      "codeIndex": 8,
+      "between": "auto",
+      "id": "ad-8-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 09 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
+      "codeIndex": 9,
+      "between": "auto",
+      "id": "ad-9-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 10 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
+      "codeIndex": 10,
+      "between": "auto",
+      "id": "ad-10-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 11 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
+      "codeIndex": 11,
+      "between": "auto",
+      "id": "ad-11-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 12 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
+      "codeIndex": 12,
+      "between": "auto",
+      "id": "ad-12-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 13 — Start",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
+      "codeIndex": 13,
+      "between": "auto",
+      "id": "ad-13-start",
+      "placement": "start",
+      "repeat": 1
+    },
+    {
+      "name": "Code 01 — Between Images",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 2,
       "codeIndex": 1,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-1-middle",
+      "placement": "auto",
+      "repeat": 2
     },
     {
-      "id": "ad-1-repeat-3",
-      "name": "Code 01 — Repeat 3/9",
+      "name": "Code 02 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
+      "codeIndex": 2,
+      "between": "auto",
+      "id": "ad-2-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 03 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
+      "codeIndex": 3,
+      "between": "auto",
+      "id": "ad-3-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 04 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
+      "codeIndex": 4,
+      "between": "auto",
+      "id": "ad-4-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 05 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
+      "codeIndex": 5,
+      "between": "auto",
+      "id": "ad-5-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 06 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
+      "codeIndex": 6,
+      "between": "auto",
+      "id": "ad-6-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 07 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
+      "codeIndex": 7,
+      "between": "auto",
+      "id": "ad-7-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 08 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
+      "codeIndex": 8,
+      "between": "auto",
+      "id": "ad-8-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 09 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
+      "codeIndex": 9,
+      "between": "auto",
+      "id": "ad-9-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 10 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
+      "codeIndex": 10,
+      "between": "auto",
+      "id": "ad-10-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 11 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
+      "codeIndex": 11,
+      "between": "auto",
+      "id": "ad-11-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 12 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
+      "codeIndex": 12,
+      "between": "auto",
+      "id": "ad-12-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 13 — Between Images",
+      "enabled": true,
+      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
+      "codeIndex": 13,
+      "between": "auto",
+      "id": "ad-13-middle",
+      "placement": "auto",
+      "repeat": 2
+    },
+    {
+      "name": "Code 01 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 3,
       "codeIndex": 1,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-1-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-1-repeat-4",
-      "name": "Code 01 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 1,
-      "between": "5"
-    },
-    {
-      "id": "ad-1-repeat-5",
-      "name": "Code 01 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 1,
-      "between": "5"
-    },
-    {
-      "id": "ad-1-repeat-6",
-      "name": "Code 01 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 1,
-      "between": "5"
-    },
-    {
-      "id": "ad-1-repeat-7",
-      "name": "Code 01 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 1,
-      "between": "5"
-    },
-    {
-      "id": "ad-1-repeat-8",
-      "name": "Code 01 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 1,
-      "between": "5"
-    },
-    {
-      "id": "ad-1-repeat-9",
-      "name": "Code 01 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/01894ea722635fb2ec48d7847937a012\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 1,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-1",
-      "name": "Code 02 — Repeat 1/9",
+      "name": "Code 02 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 2,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-2-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-2-repeat-2",
-      "name": "Code 02 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-3",
-      "name": "Code 02 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-4",
-      "name": "Code 02 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-5",
-      "name": "Code 02 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-6",
-      "name": "Code 02 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-7",
-      "name": "Code 02 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-8",
-      "name": "Code 02 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-2-repeat-9",
-      "name": "Code 02 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b759fd0d66283b5447b2369faf914c1c\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 2,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-1",
-      "name": "Code 03 — Repeat 1/9",
+      "name": "Code 03 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 3,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-3-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-3-repeat-2",
-      "name": "Code 03 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-3",
-      "name": "Code 03 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-4",
-      "name": "Code 03 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-5",
-      "name": "Code 03 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-6",
-      "name": "Code 03 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-7",
-      "name": "Code 03 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-8",
-      "name": "Code 03 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-3-repeat-9",
-      "name": "Code 03 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/3342f5af23f7a0a9a4797216c21f1442\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 3,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-1",
-      "name": "Code 04 — Repeat 1/9",
+      "name": "Code 04 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 4,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-4-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-4-repeat-2",
-      "name": "Code 04 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-3",
-      "name": "Code 04 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-4",
-      "name": "Code 04 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-5",
-      "name": "Code 04 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-6",
-      "name": "Code 04 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-7",
-      "name": "Code 04 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-8",
-      "name": "Code 04 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-4-repeat-9",
-      "name": "Code 04 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/829d4da248771ed4f7b1f0a957cc16b2\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 4,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-1",
-      "name": "Code 05 — Repeat 1/9",
+      "name": "Code 05 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 5,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-5-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-5-repeat-2",
-      "name": "Code 05 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-3",
-      "name": "Code 05 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-4",
-      "name": "Code 05 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-5",
-      "name": "Code 05 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-6",
-      "name": "Code 05 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-7",
-      "name": "Code 05 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-8",
-      "name": "Code 05 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-5-repeat-9",
-      "name": "Code 05 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/e6f6f8c321e52f22c40bb3ceda4eba26\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 5,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-1",
-      "name": "Code 06 — Repeat 1/9",
+      "name": "Code 06 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 6,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-6-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-6-repeat-2",
-      "name": "Code 06 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-3",
-      "name": "Code 06 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-4",
-      "name": "Code 06 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-5",
-      "name": "Code 06 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-6",
-      "name": "Code 06 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-7",
-      "name": "Code 06 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-8",
-      "name": "Code 06 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-6-repeat-9",
-      "name": "Code 06 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/133cc03701d48391485adf289626bd7d\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 6,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-1",
-      "name": "Code 07 — Repeat 1/9",
+      "name": "Code 07 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 7,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-7-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-7-repeat-2",
-      "name": "Code 07 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-3",
-      "name": "Code 07 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-4",
-      "name": "Code 07 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-5",
-      "name": "Code 07 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-6",
-      "name": "Code 07 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-7",
-      "name": "Code 07 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-8",
-      "name": "Code 07 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-7-repeat-9",
-      "name": "Code 07 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/b983562d81051afa5b5854ac376ce79b\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 7,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-1",
-      "name": "Code 08 — Repeat 1/9",
+      "name": "Code 08 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 8,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-8-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-8-repeat-2",
-      "name": "Code 08 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-3",
-      "name": "Code 08 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-4",
-      "name": "Code 08 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-5",
-      "name": "Code 08 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-6",
-      "name": "Code 08 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-7",
-      "name": "Code 08 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-8",
-      "name": "Code 08 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-8-repeat-9",
-      "name": "Code 08 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dc8573b3dc2e10549733c79bfea92b73\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 8,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-1",
-      "name": "Code 09 — Repeat 1/9",
+      "name": "Code 09 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 9,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-9-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-9-repeat-2",
-      "name": "Code 09 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-3",
-      "name": "Code 09 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-4",
-      "name": "Code 09 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-5",
-      "name": "Code 09 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-6",
-      "name": "Code 09 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-7",
-      "name": "Code 09 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-8",
-      "name": "Code 09 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-9-repeat-9",
-      "name": "Code 09 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/a4580bfa45525c6ee6e3aba38b61c2c6\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 9,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-1",
-      "name": "Code 10 — Repeat 1/9",
+      "name": "Code 10 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 10,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-10-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-10-repeat-2",
-      "name": "Code 10 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-3",
-      "name": "Code 10 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-4",
-      "name": "Code 10 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-5",
-      "name": "Code 10 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-6",
-      "name": "Code 10 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-7",
-      "name": "Code 10 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-8",
-      "name": "Code 10 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-10-repeat-9",
-      "name": "Code 10 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/ce2bec91c99bbf03669eb325da7e6c8f\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 10,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-1",
-      "name": "Code 11 — Repeat 1/9",
+      "name": "Code 11 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 11,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-11-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-11-repeat-2",
-      "name": "Code 11 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-3",
-      "name": "Code 11 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-4",
-      "name": "Code 11 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-5",
-      "name": "Code 11 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-6",
-      "name": "Code 11 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-7",
-      "name": "Code 11 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-8",
-      "name": "Code 11 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-11-repeat-9",
-      "name": "Code 11 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/6bef0f0a14f4d8555e0bd57e79f6ed72\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 11,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-1",
-      "name": "Code 12 — Repeat 1/9",
+      "name": "Code 12 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 12,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-12-end",
+      "placement": "end",
+      "repeat": 3
     },
     {
-      "id": "ad-12-repeat-2",
-      "name": "Code 12 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-3",
-      "name": "Code 12 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-4",
-      "name": "Code 12 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-5",
-      "name": "Code 12 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-6",
-      "name": "Code 12 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-7",
-      "name": "Code 12 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-8",
-      "name": "Code 12 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-12-repeat-9",
-      "name": "Code 12 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/dbdf7d7e39bf6ce54d1c5c6780ac5a8d\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 12,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-1",
-      "name": "Code 13 — Repeat 1/9",
+      "name": "Code 13 — End",
       "enabled": true,
       "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 1,
       "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-2",
-      "name": "Code 13 — Repeat 2/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 2,
-      "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-3",
-      "name": "Code 13 — Repeat 3/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 3,
-      "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-4",
-      "name": "Code 13 — Repeat 4/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 4,
-      "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-5",
-      "name": "Code 13 — Repeat 5/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 5,
-      "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-6",
-      "name": "Code 13 — Repeat 6/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 6,
-      "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-7",
-      "name": "Code 13 — Repeat 7/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 7,
-      "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-8",
-      "name": "Code 13 — Repeat 8/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 8,
-      "codeIndex": 13,
-      "between": "5"
-    },
-    {
-      "id": "ad-13-repeat-9",
-      "name": "Code 13 — Repeat 9/9",
-      "enabled": true,
-      "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/7b7c5efd5c692ba98936be9371a91207\"></script>",
-      "placement": "auto",
-      "repeat": 9,
-      "codeIndex": 13,
-      "between": "5"
+      "between": "auto",
+      "id": "ad-13-end",
+      "placement": "end",
+      "repeat": 3
     }
   ],
   "providerScriptsEnabled": true
