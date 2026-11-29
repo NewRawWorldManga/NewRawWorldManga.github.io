@@ -1,23 +1,20 @@
-# MangaAtlas
+# NewRawWorldManga
 
-Global manga discovery platform for Japan, USA, France and Brazil.
+Static manga information and chapter website published from this repository with GitHub Pages.
 
-## Stack
-- GitHub: source code
-- Vercel: deployment
-- Supabase Postgres: manga/news/publisher data
-- Supabase Storage: public manga cover images
-- Supabase Auth: admin/editor login
+## Publishing
+- Source branch: `main`
+- Site URL: https://newrawworldmanga.github.io/
+- Main entry: `index.html`
+- Chapter reader: `chapter.html?slug=<chapter-slug>`
+- Public data: `data/content.json`, `data/manual-chapters.json`, `data/upcoming-chapters.json`, and `data/extra-chapters.json`
 
-## Setup
-1. Create a Supabase project.
-2. Run `supabase/schema.sql` in the Supabase SQL Editor.
-3. Create an admin user in Supabase Authentication.
-4. Copy `admin/config.example.js` to `admin/config.js` and add the Supabase URL + anon key. Do not commit private/service-role keys.
-5. Deploy the repository to Vercel.
-6. Open `/admin/` to sign in and add manga records with cover uploads.
+## Admin
+The browser-based admin pages use a GitHub token to update this repository's JSON data and upload images. The token is stored in the current browser session and is removed when the admin logs out. Use a fine-grained token with access only to this repository and Contents read/write permission. Never put a token in public HTML or commit it to the repository.
 
-## Content model
-Manga records support title, native title, author, artist, description, cover, country, language, genres, status, release date and official URL. News and publisher tables are also included for the next development phase.
+## Ads
+The public site currently uses first-party NewRawWorldManga promotions. Third-party provider code may be stored in `data/ads-config.json`, but is not executed until the provider and destination behavior have been independently verified.
 
-MangaAtlas is intended for lawful manga discovery, news, metadata and official reading/purchase links; it does not provide unauthorized manga scans.
+## Automation
+- `.github/workflows/build-chapter-pages.yml` generates static chapter pages and the sitemap when chapter data changes.
+- GitHub Pages publishes the site from the repository's configured Pages source.
