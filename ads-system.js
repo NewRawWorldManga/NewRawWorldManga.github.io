@@ -1,78 +1,47 @@
-/* NewRawWorldManga Ads Engine v2 — independent section-based banner placements.
- * External provider scripts are intentionally never evaluated.
+/* NewRawWorldManga Ads System — merged section-based placement engine.
+ * Compatible with source-style independent slots. Only safe image + destination creatives render.
+ * Arbitrary third-party JavaScript / HTML ad snippets are deliberately never executed.
  */
 (() => {
   'use strict';
-  if (window.__NRM_ADS_V2__) return;
-  window.__NRM_ADS_V2__ = true;
-  const CONFIG = '/data/ads-config.json';
-  let cfg = null, root = null, observer = null, scheduled = false;
-  const safeUrl = value => {
-    try { const u = new URL(String(value || ''), location.href); return /^https?:$/.test(u.protocol) ? u.href : ''; }
-    catch (_) { return ''; }
+  if (window.__NRM_ADS_SYSTEM_V2__) return;
+  window.__NRM_ADS_SYSTEM_V2__ = true;
+  const CONFIG='/data/ads-config.json';
+  let cfg=null, queued=false;
+  const validUrl=(v)=>{try{const u=new URL(String(v||''),location.href);return u.protocol==='https:'||u.protocol==='http:'}catch(_){return false}};
+  const root=()=>document.querySelector('#reader,.reader,.pages,main')||document.body;
+  const make=(a)=>{
+    const box=document.createElement('aside');box.className='nrm-ad-slot';box.setAttribute('aria-label','Advertisement');
+    const link=document.createElement('a');link.href=a.clickUrl;link.target='_blank';link.rel='sponsored noopener noreferrer';link.style.cssText='display:block;text-align:center;margin:18px auto;max-width:100%';
+    const img=document.createElement('img');img.src=a.imageUrl;img.alt=a.alt||'Advertisement';img.loading='lazy';img.decoding='async';
+    img.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:'+Math.max(60,Math.min(600,Number(a.maxHeight)||280))+'px;margin:auto';
+    link.appendChild(img);box.appendChild(link);return box;
   };
-  const sections = () => Array.isArray(cfg?.sections) ? cfg.sections :
-    (Array.isArray(cfg?.ads) ? cfg.ads.map((a,i) => ({...a,id:a.id||'legacy-'+i, imageUrl:a.imageUrl, clickUrl:a.clickUrl, placement:a.placement, enabled:a.enabled, repeat:cfg.insertEvery||5, afterImage:cfg.insertEvery||5})) : []);
-  function active(where) {
-    return sections().filter(s => s && s.enabled === true && safeUrl(s.imageUrl) && safeUrl(s.clickUrl) &&
-      (s.placement === where || s.placement === 'all'));
-  }
-  function makeBanner(s) {
-    const box = document.createElement('aside');
-    box.className = 'nrm-ad-slot';
-    box.setAttribute('aria-label', 'Advertisement');
-    box.dataset.adSection = String(s.id || '');
-    const a = document.createElement('a');
-    a.href = safeUrl(s.clickUrl); a.target = '_blank';
-    a.rel = 'sponsored noopener noreferrer';
-    a.style.cssText = 'display:block;text-align:center;margin:18px auto;max-width:100%';
-    const img = document.createElement('img');
-    img.src = safeUrl(s.imageUrl); img.alt = String(s.alt || 'Advertisement');
-    img.loading = 'lazy'; img.decoding = 'async';
-    const h = Math.max(60, Math.min(600, Number(s.maxHeight) || 280));
-    img.style.cssText = 'display:block;width:auto;max-width:100%;height:auto;max-height:'+h+'px;margin:auto';
-    a.appendChild(img); box.appendChild(a); return box;
-  }
-  function insertGroup(markerName, list, beforeNode) {
-    const attr = 'data-' + markerName.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
-    if (!list.length || root.querySelector('[' + attr + ']')) return;
-    const group = document.createElement('div');
-    group.setAttribute(attr, '1'); group.className = 'nrm-ad-group';
-    list.forEach(s => group.appendChild(makeBanner(s)));
-    if (beforeNode) root.insertBefore(group, beforeNode); else root.appendChild(group);
-  }
-  function apply() {
-    scheduled = false;
-    if (!cfg || cfg.enabled !== true) return;
-    root = document.querySelector('#reader,.reader,.pages,main') || document.body;
-    insertGroup('nrmStart', active('start'), root.firstChild);
-    const imgs = Array.from(root.querySelectorAll('img.page,.page img,img.chapter-page'));
-    const middle = active('between');
-    middle.forEach(s => {
-      const every = Math.max(1, Math.min(100, Number(s.repeat || s.afterImage) || 5));
-      imgs.forEach((img, i) => {
-        if ((i + 1) % every !== 0 || !img.parentNode) return;
-        const key = 'nrmDone' + String(s.id || 'ad').replace(/[^a-z0-9]/gi,'');
-        if (img.dataset[key] === '1') return;
-        img.dataset[key] = '1';
-        img.parentNode.insertBefore(makeBanner(s), img.nextSibling);
-      });
+  const list=()=> {
+    const rows=[...(Array.isArray(cfg?.sections)?cfg.sections:[]),...(Array.isArray(cfg?.ads)?cfg.ads:[])];
+    return rows.filter(a=>a&&a.enabled===true&&validUrl(a.imageUrl)&&validUrl(a.clickUrl)&&a.imageUrl&&a.clickUrl);
+  };
+  function apply(){
+    if(!cfg||cfg.enabled===false)return;
+    const r=root();if(!r)return;
+    const rows=list(),imgs=Array.from(r.querySelectorAll('img.page,.page img,img.chapter-page'));
+    rows.forEach((a,i)=>{
+      const p=String(a.placement||'between').toLowerCase(),id=String(a.id||('ad-'+i));
+      if(r.querySelector('[data-nrm-ad-id="'+CSS.escape(id)+'"]'))return;
+      const box=make(a);box.dataset.nrmAdId=id;
+      if(p==='start'){r.insertBefore(box,r.firstChild);return}
+      if(p==='end'){r.appendChild(box);return}
+      if(p==='between'){
+        const after=Math.max(1,Math.min(100,Number(a.afterImage||a.between)||Number(cfg.insertEvery)||5));
+        const repeat=Math.max(1,Math.min(20,Number(a.repeat)||1));
+        const targets=[];
+        for(let n=after;n<=imgs.length&&targets.length<repeat;n+=Math.max(1,Number(a.every)||after))targets.push(imgs[n-1]);
+        if(targets.length){targets.forEach((img,j)=>{const el=j===0?box:make(a);el.dataset.nrmAdId=id+'-'+j;if(img?.parentNode)img.parentNode.insertBefore(el,img.nextSibling)})}
+      }
     });
-    const end = active('end');
-    if (end.length && imgs.length) insertGroup('nrmEnd', end, null);
   }
-  function schedule() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(apply);
-  }
-  fetch(CONFIG + '?v=' + Date.now(), {cache:'no-store'})
-    .then(r => { if (!r.ok) throw new Error('Ads configuration unavailable'); return r.json(); })
-    .then(data => {
-      cfg = data;
-      schedule();
-      observer = new MutationObserver(schedule);
-      observer.observe(document.body, {childList:true, subtree:true});
-    })
-    .catch(e => console.warn('[NRM Ads]', e.message));
+  function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}
+  fetch(CONFIG+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Ads config HTTP '+r.status);return r.json()})
+    .then(data=>{cfg=data;apply();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});})
+    .catch(e=>console.warn('[NRM Ads]',e.message));
 })();
