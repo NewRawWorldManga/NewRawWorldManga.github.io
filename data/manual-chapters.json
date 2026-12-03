@@ -1097,6 +1097,17 @@
       ],
       "createdAt": "2026-11-27T07:40:20.814Z",
       "updatedAt": "2026-11-29T16:10:08.287Z"
+    },
+    {
+      "id": "manual-1796270661832",
+      "mangaId": "one-piece",
+      "number": 1201,
+      "title": "ワンピース raw ( One Piece raw ) 第1201話 | JAP",
+      "slug": "one-piece-raw-1201",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-03T04:04:20.177Z",
+      "updatedAt": "2026-12-03T04:04:20.177Z"
     }
   ]
 }
