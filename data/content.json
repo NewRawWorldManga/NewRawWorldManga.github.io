@@ -161,7 +161,39 @@
       "cover": "/manga-covers/kagurabachi-jp/1791472599800-______raw___Kagurabachi_raw__.jpg",
       "created_at": "2026-10-08T14:55:28.479Z",
       "updated_at": "2026-10-08T15:16:39.800Z"
+    },
+    {
+      "id": "ultimate-exorcist-kiyoshi",
+      "title": "Ultimate Exorcist Kiyoshi",
+      "native_title": "悪祓士のキヨシくん",
+      "country": "JP",
+      "language": "ja",
+      "cover": "",
+      "slug": "ultimate-exorcist-kiyoshi",
+      "author": "Shouichi Usui",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Supernatural"
+      ],
+      "official_url": "https://www.viz.com/shonenjump/chapters/ultimate-exorcist-kiyoshi"
     }
   ],
-  "chapters": []
+  "chapters": [
+    {
+      "id": "ultimate-exorcist-kiyoshi-120",
+      "mangaId": "ultimate-exorcist-kiyoshi",
+      "mangaTitle": "Ultimate Exorcist Kiyoshi",
+      "number": 120,
+      "title": "悪祓士のキヨシくん ( Ultimate Exorist Kiyoshi ) 第120話",
+      "slug": "ultimate-exorcist-kiyoshi-raw-120",
+      "country": "JP",
+      "language": "ja",
+      "pages": [],
+      "status": "images_pending",
+      "official_url": "https://www.viz.com/shonenjump/chapters/ultimate-exorcist-kiyoshi",
+      "createdAt": "2026-12-13T13:16:00+05:00",
+      "updatedAt": "2026-12-13T13:16:00+05:00"
+    }
+  ]
 }
