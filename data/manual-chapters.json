@@ -1629,6 +1629,17 @@
       ],
       "createdAt": "2026-12-13T08:20:43.821Z",
       "updatedAt": "2026-12-13T08:23:06.332Z"
+    },
+    {
+      "id": "manual-1797152632940",
+      "mangaId": "kagurabachi-jp",
+      "number": 143,
+      "title": "カグラバチ raw ( Kagurabachi raw ) 第143話 | Jap",
+      "slug": "Kagurabachi-jp-raw-143",
+      "country": "JP",
+      "pages": [],
+      "createdAt": "2026-12-13T09:03:50.341Z",
+      "updatedAt": "2026-12-13T09:03:50.341Z"
     }
   ]
 }
